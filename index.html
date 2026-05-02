@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Zurich Fire Stations</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+        }
+
+        #map {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Custom Popup Style */
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .leaflet-popup-content {
+            margin: 15px;
+        }
+
+        .popup-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .popup-table th,
+        .popup-table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .popup-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .popup-title {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        // Inisialisasi peta dan pusatkan di Zurich (47.3769, 8.5417) dengan zoom level 12
+        const map = L.map('map').setView([47.3769, 8.5417], 12);
+
+        // Tambahkan basemap OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Fungsi untuk membuat tabel popup dinamis dari semua properti/atribut GeoJSON
+        function createPopupContent(properties) {
+            let title = properties.name ? properties.name : "Feature Properties";
+            let content = `<h3 class="popup-title">${title}</h3>`;
+            content += '<table class="popup-table">';
+
+            for (const key in properties) {
+                if (properties.hasOwnProperty(key)) {
+                    // Cek jika nilainya null, ubah menjadi string kosong atau '-'
+                    let value = properties[key];
+                    if (value === null) value = "-";
+
+                    content += `
+                        <tr>
+                            <th>${key}</th>
+                            <td>${value}</td>
+                        </tr>
+                    `;
+                }
+            }
+            content += '</table>';
+            return content;
+        }
+
+        // Memuat data GeoJSON dari file lokal "data/Zurich.geojson"
+        fetch('data/Zurich.geojson')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok: ' + response.statusText);
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Menambahkan data GeoJSON ke peta
+                L.geoJSON(data, {
+                    pointToLayer: function (feature, latlng) {
+                        return L.marker(latlng);
+                    },
+                    onEachFeature: function (feature, layer) {
+                        // Menambahkan popup secara dinamis untuk setiap fitur
+                        if (feature.properties) {
+                            const popupContent = createPopupContent(feature.properties);
+                            layer.bindPopup(popupContent);
+                        }
+                    }
+                }).addTo(map);
+            })
+            .catch(error => {
+                console.error('Error loading the GeoJSON file:', error);
+                alert('Gagal memuat data/Zurich.geojson. Pastikan file berada di folder "data/" dan Anda menjalankan proyek ini menggunakan ekstensi Live Server.');
+            });
+    </script>
+</body>
+
+</html>
