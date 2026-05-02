@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WebGIS Zurich Fire Stations</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -12,8 +16,15 @@
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Dark mode variables */
+        body.dark-mode {
+            background-color: #1a1a2e;
+            color: #ecf0f1;
         }
 
         #map {
@@ -25,6 +36,19 @@
         .leaflet-popup-content-wrapper {
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .leaflet-popup-content-wrapper {
+            background: #2f3640;
+            color: #ecf0f1;
+        }
+
+        .leaflet-popup-tip {
+            background: white;
+        }
+
+        body.dark-mode .leaflet-popup-tip {
+            background: #2f3640;
         }
 
         .leaflet-popup-content {
@@ -45,10 +69,20 @@
             font-size: 13px;
         }
 
+        body.dark-mode .popup-table th,
+        body.dark-mode .popup-table td {
+            border-color: #576574;
+        }
+
         .popup-table th {
             background-color: #f8f9fa;
             font-weight: 600;
             color: #333;
+        }
+
+        body.dark-mode .popup-table th {
+            background-color: #1e272e;
+            color: #ecf0f1;
         }
 
         .popup-title {
@@ -58,10 +92,305 @@
             border-bottom: 2px solid #3498db;
             padding-bottom: 5px;
         }
+
+        body.dark-mode .popup-title {
+            color: #ecf0f1;
+        }
+
+        /* Top Header */
+        .top-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        body.dark-mode .top-header {
+            background: rgba(30, 30, 46, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            font-size: 1.8rem;
+            color: #e74c3c;
+        }
+
+        .header-text h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: inherit;
+        }
+
+        .header-text p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #7f8c8d;
+        }
+
+        body.dark-mode .header-text p {
+            color: #b2bec3;
+        }
+
+        /* Sidebar Dashboard */
+        .dashboard {
+            position: absolute;
+            top: 80px;
+            /* Below header */
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 280px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .dashboard {
+            background: rgba(30, 30, 46, 0.95);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            color: #ecf0f1;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: inherit;
+            font-weight: 600;
+        }
+
+        .search-bar,
+        .filter-select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #dcdde1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.85rem;
+            outline: none;
+            background: #fff;
+            color: #333;
+            transition: border 0.3s;
+        }
+
+        body.dark-mode .search-bar,
+        body.dark-mode .filter-select {
+            background: #2f3640;
+            border-color: #576574;
+            color: #fff;
+        }
+
+        .search-bar:focus,
+        .filter-select:focus {
+            border-color: #3498db;
+        }
+
+        .stats-box {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        body.dark-mode .stats-box {
+            background: #2f3640;
+            border-color: #576574;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #3498db;
+        }
+
+        /* Right Control Panel */
+        .right-panel {
+            position: absolute;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .floating-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            transition: all 0.2s ease;
+        }
+
+        .floating-btn:hover {
+            background: #f1f2f6;
+            transform: scale(1.05);
+        }
+
+        body.dark-mode .floating-btn {
+            background: rgba(30, 30, 46, 0.95);
+            color: #ecf0f1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark-mode .floating-btn:hover {
+            background: #2f3640;
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+            align-items: center;
+        }
+
+        .toast {
+            background: rgba(44, 62, 80, 0.85);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .toast i {
+            color: #34db98;
+            font-size: 1.2rem;
+        }
     </style>
 </head>
 
 <body>
+
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="header-title">
+            <i class="fa-solid fa-fire-extinguisher header-icon"></i>
+            <div class="header-text">
+                <h1>Zurich Fire Stations WebGIS</h1>
+                <p>Interactive spatial data explorer</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Dashboard -->
+    <div class="dashboard sidebar">
+        <div class="form-group">
+            <input type="text" class="search-bar" placeholder="Search feature... (UI Only)">
+        </div>
+
+        <div class="stats-box">
+            <div class="stat-item">
+                <span>Total Fire Stations:</span>
+                <span class="stat-value" id="stat-total">0</span>
+            </div>
+            <div class="stat-item">
+                <span>Amenities:</span>
+                <span class="stat-value" id="stat-amenities">0</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="filter-select">Filter by Amenities</label>
+            <select id="filter-select" class="filter-select">
+                <option value="all">Show All</option>
+                <option value="amenities">Amenities Only</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="opacity-slider">Layer Opacity: <span id="opacity-val">1.0</span></label>
+            <input type="range" id="opacity-slider" min="0" max="1" step="0.1" value="1">
+        </div>
+    </div>
+
+    <!-- Right Control Panel -->
+    <div class="right-panel">
+        <button class="floating-btn" id="btn-toggle-layer" title="Toggle Layer Visibility">
+            <i class="fa-solid fa-eye"></i>
+        </button>
+        <button class="floating-btn" id="btn-toggle-theme" title="Toggle Dark/Light Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="floating-btn" id="btn-locate" title="Locate Me">
+            <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+        <button class="floating-btn" id="btn-reset" title="Reset View">
+            <i class="fa-solid fa-house"></i>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
 
     <div id="map"></div>
 
@@ -69,8 +398,17 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script>
-        // Inisialisasi peta dan pusatkan di Zurich (47.3769, 8.5417) dengan zoom level 12
-        const map = L.map('map').setView([47.3769, 8.5417], 12);
+        // Setup coordinate dan zoom level awal
+        const initialCenter = [47.3769, 8.5417];
+        const initialZoom = 12;
+
+        // Inisialisasi peta dan hilangkan zoom control default agar bisa dipindah
+        const map = L.map('map', {
+            zoomControl: false
+        }).setView(initialCenter, initialZoom);
+
+        // Pindahkan zoom control ke bottom right agar tidak bertabrakan dengan header
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
 
         // Tambahkan basemap OpenStreetMap
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -111,19 +449,152 @@
                 return response.json();
             })
             .then(data => {
-                // Menambahkan data GeoJSON ke peta
-                L.geoJSON(data, {
-                    pointToLayer: function (feature, latlng) {
-                        return L.marker(latlng);
-                    },
-                    onEachFeature: function (feature, layer) {
-                        // Menambahkan popup secara dinamis untuk setiap fitur
-                        if (feature.properties) {
-                            const popupContent = createPopupContent(feature.properties);
-                            layer.bindPopup(popupContent);
-                        }
+                let geoJsonLayer;
+
+                // Hitung statistik
+                const totalFeatures = data.features ? data.features.length : 0;
+                const amenitiesCount = data.features ? data.features.filter(f => f.properties && f.properties.amenity).length : 0;
+
+                document.getElementById('stat-total').innerText = totalFeatures;
+                document.getElementById('stat-amenities').innerText = amenitiesCount;
+
+                // Fungsi merender layer berdasarkan filter
+                function renderLayer(filterType) {
+                    if (geoJsonLayer) {
+                        map.removeLayer(geoJsonLayer);
                     }
-                }).addTo(map);
+
+                    geoJsonLayer = L.geoJSON(data, {
+                        filter: function (feature) {
+                            if (filterType === 'amenities') {
+                                return feature.properties && feature.properties.amenity;
+                            }
+                            return true; // show all
+                        },
+                        pointToLayer: function (feature, latlng) {
+                            return L.marker(latlng);
+                        },
+                        onEachFeature: function (feature, layer) {
+                            // Menambahkan popup secara dinamis untuk setiap fitur
+                            if (feature.properties) {
+                                const popupContent = createPopupContent(feature.properties);
+                                layer.bindPopup(popupContent);
+                            }
+                        }
+                    }).addTo(map);
+
+                    // Terapkan opacity saat ini
+                    const currentOpacity = document.getElementById('opacity-slider').value;
+                    updateOpacity(currentOpacity);
+                }
+
+                function updateOpacity(val) {
+                    if (geoJsonLayer) {
+                        geoJsonLayer.eachLayer(function (layer) {
+                            if (layer.setOpacity) {
+                                layer.setOpacity(val); // Marker
+                            }
+                            if (layer.setStyle) {
+                                layer.setStyle({ opacity: val, fillOpacity: val }); // Polygon/Line
+                            }
+                        });
+                    }
+                }
+
+                // Render awal
+                renderLayer('all');
+
+                // Event Listener untuk Filter
+                document.getElementById('filter-select').addEventListener('change', function (e) {
+                    renderLayer(e.target.value);
+                });
+
+                // Event Listener untuk Opacity
+                document.getElementById('opacity-slider').addEventListener('input', function (e) {
+                    const val = e.target.value;
+                    document.getElementById('opacity-val').innerText = val;
+                    updateOpacity(val);
+                });
+
+                // --- TOAST NOTIFICATION FUNCTION ---
+                function showToast(message, iconClass = 'fa-circle-check') {
+                    const container = document.getElementById('toast-container');
+                    const toast = document.createElement('div');
+                    toast.className = 'toast';
+                    toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+
+                    container.appendChild(toast);
+
+                    // Trigger reflow for animation
+                    setTimeout(() => {
+                        toast.classList.add('show');
+                    }, 10);
+
+                    // Remove after 3 seconds
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                        setTimeout(() => {
+                            toast.remove();
+                        }, 300); // Wait for transition
+                    }, 3000);
+                }
+
+                // --- LOGIKA TOMBOL RIGHT PANEL ---
+
+                // 1. Toggle Layer Visibility
+                let layerVisible = true;
+                document.getElementById('btn-toggle-layer').addEventListener('click', function () {
+                    const icon = this.querySelector('i');
+                    if (layerVisible) {
+                        if (geoJsonLayer) map.removeLayer(geoJsonLayer);
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                        layerVisible = false;
+                        showToast("Data layer hidden", "fa-eye-slash");
+                    } else {
+                        if (geoJsonLayer) map.addLayer(geoJsonLayer);
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                        layerVisible = true;
+                        showToast("Data layer visible", "fa-eye");
+                    }
+                });
+
+                // 2. Toggle Dark/Light Mode
+                document.getElementById('btn-toggle-theme').addEventListener('click', function () {
+                    document.body.classList.toggle('dark-mode');
+                    const icon = this.querySelector('i');
+                    if (document.body.classList.contains('dark-mode')) {
+                        icon.classList.remove('fa-moon');
+                        icon.classList.add('fa-sun');
+                        showToast("Dark mode enabled", "fa-moon");
+                    } else {
+                        icon.classList.remove('fa-sun');
+                        icon.classList.add('fa-moon');
+                        showToast("Light mode enabled", "fa-sun");
+                    }
+                });
+
+                // 3. Locate Me
+                document.getElementById('btn-locate').addEventListener('click', function () {
+                    showToast("Locating your device...", "fa-location-crosshairs");
+                    map.locate({ setView: true, maxZoom: 14 });
+                });
+
+                // Tambahkan marker saat lokasi ditemukan
+                let locateMarker;
+                map.on('locationfound', function (e) {
+                    if (locateMarker) {
+                        map.removeLayer(locateMarker);
+                    }
+                    locateMarker = L.marker(e.latlng).addTo(map).bindPopup("You are here").openPopup();
+                });
+
+                // 4. Reset View
+                document.getElementById('btn-reset').addEventListener('click', function () {
+                    map.setView(initialCenter, initialZoom);
+                    showToast("Map view reset", "fa-house");
+                });
             })
             .catch(error => {
                 console.error('Error loading the GeoJSON file:', error);
